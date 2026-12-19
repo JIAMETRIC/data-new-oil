@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data - New oil for the digital age | Jiametric Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,500;1,700&family=Inter:wght@400;500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primaryColor: #0c476f;
+            --secondaryColor: #2596be;
+            --tertiaryColor: #5bc1da;
+            --quaternaryColor: #ebeaea;
+            --darkColor: #000000;
+            --lightColor: #ffffff;
+            --primaryDeep: #08304b;
+            --shadowPrimary: 0 4px 8px rgba(20, 71, 108, 0.15);
+
+            --fontHeading: 'Playfair Display', serif;
+            --fontBody: 'Inter', sans-serif;
+            --fontNumbers: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+            --fontMono: 'JetBrains Mono', monospace;
+            --fontTamil: 'Noto Sans Tamil', sans-serif;
+        }
+
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            font-family: var(--fontBody);
+            font-size: 1.6rem;
+            line-height: 1.6;
+            color: var(--darkColor);
+            background: var(--primaryDeep);
+            overflow-x: hidden;
+        }
+
+        /* ---------- slides ---------- */
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6rem 9rem 9rem 6rem;
+            position: relative;
+            overflow: hidden;
+            scroll-snap-align: start;
+        }
+
+        .slide-inner {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide.seen .slide-inner {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide.dark {
+            background: linear-gradient(135deg, var(--primaryColor) 0%, var(--primaryDeep) 100%);
+            color: var(--lightColor);
+            --accent: var(--tertiaryColor);
+            --card: rgba(255, 255, 255, 0.1);
+            --ghost: rgba(255, 255, 255, 0.14);
+            --tagBg: rgba(91, 193, 218, 0.2);
+            --tagText: var(--lightColor);
+            --numberColor: var(--tertiaryColor);
+        }
+
+        .slide.light {
+            background: linear-gradient(135deg, var(--lightColor) 0%, var(--quaternaryColor) 100%);
+            color: var(--darkColor);
+            --accent: var(--secondaryColor);
+            --card: var(--lightColor);
+            --ghost: rgba(12, 71, 111, 0.12);
+            --tagBg: rgba(37, 150, 190, 0.16);
+            --tagText: var(--primaryColor);
+            --numberColor: var(--primaryColor);
+        }
+
+        /* ---------- header ---------- */
+        .slide-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .slide-number {
+            font-family: var(--fontNumbers);
+            font-size: 13rem;
+            line-height: 1;
+            color: var(--ghost);
+            margin-right: 3rem;
+        }
+
+        .slide-eyebrow {
+            font-family: var(--fontMono);
+            font-size: 1.4rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+
+        .slide-title {
+            font-family: var(--fontHeading);
+            font-size: 6rem;
+            font-weight: 800;
+            line-height: 1.1;
+            position: relative;
+            display: inline-block;
+        }
+
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1.4rem;
+            left: 0;
+            width: 10rem;
+            height: 0.5rem;
+            background: var(--tertiaryColor);
+        }
+
+        /* Logo: same size and same place on every slide */
+        .slide-logo {
+            position: absolute;
+            top: 5rem;
+            right: 9rem;
+            background: var(--lightColor);
+            padding: 1rem 1.4rem;
+            border-radius: 0;
+            line-height: 0;
+            z-index: 2;
+        }
+
+        .slide.light .slide-logo {
+            background: transparent;
+        }
+
+        .slide-logo img {
+            height: 4rem;
+            width: auto;
+            display: block;
+        }
+
+        /* ---------- content ---------- */
+        .slide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .slide-text {
+            font-size: 2.4rem;
+            line-height: 1.7;
+        }
+
+        .slide-text p + p {
+            margin-top: 1.6rem;
+        }
+
+        .lead-name {
+            font-family: var(--fontHeading);
+            font-size: 3.6rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.6rem;
+        }
+
+        .vision-label {
+            font-family: var(--fontMono);
+            font-size: 1.4rem;
+            letter-spacing: 0.25em;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+
+        .vision {
+            font-family: var(--fontHeading);
+            font-style: italic;
+            font-size: 4rem;
+            line-height: 1.25;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .tech-icon {
+            font-size: 12rem;
+            line-height: 1;
+            color: var(--accent);
+            margin-top: 4rem;
+        }
+
+        .tech-icon.center {
+            text-align: center;
+            margin: 0 0 3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2.4rem;
+        }
+
+        .skill-tag {
+            background: var(--tagBg);
+            color: var(--tagText);
+            padding: 0.8rem 1.6rem;
+            border-radius: 2rem;
+            font-size: 1.5rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .skill-tag i {
+            margin-right: 0.7rem;
+            color: var(--accent);
+        }
+
+        /* ---------- cards ---------- */
+        .card {
+            background: var(--card);
+            border-radius: 1rem;
+            padding: 2.4rem;
+            box-shadow: var(--shadowPrimary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: var(--fontNumbers);
+            font-size: 5.2rem;
+            line-height: 1.1;
+            color: var(--numberColor);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.4rem;
+            opacity: 0.9;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .card-list {
+            display: grid;
+            gap: 1.6rem;
+        }
+
+        .row-card {
+            display: flex;
+            align-items: center;
+            gap: 2.4rem;
+        }
+
+        .row-card > i {
+            font-size: 4rem;
+            width: 5rem;
+            text-align: center;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 2.1rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .card-title.serif {
+            font-family: var(--fontHeading);
+            font-size: 2.6rem;
+        }
+
+        .card-text {
+            font-size: 1.5rem;
+            opacity: 0.92;
+            line-height: 1.5;
+        }
+
+        .card-number {
+            font-family: var(--fontNumbers);
+            font-size: 2.8rem;
+            line-height: 1;
+            color: var(--numberColor);
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .avatar {
+            width: 7rem;
+            height: 7rem;
+            border-radius: 50%;
+            background: var(--secondaryColor);
+            color: var(--lightColor);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .segment-head {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .segment-head > i {
+            font-size: 3.6rem;
+            width: 4.6rem;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        .segment .skill-tags {
+            margin-top: 1.8rem;
+        }
+
+        .slide.light .segment .skill-tag {
+            background: var(--quaternaryColor);
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .result {
+            padding: 4rem 3.2rem 5rem;
+        }
+
+        .result > i {
+            font-size: 8rem;
+            color: var(--accent);
+            margin-bottom: 3rem;
+            display: block;
+        }
+
+        .result.emphasis > i {
+            color: var(--primaryColor);
+        }
+
+        .result-title {
+            font-family: var(--fontHeading);
+            font-size: 3.4rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .result.emphasis .result-title {
+            font-style: italic;
+        }
+
+        /* ---------- title slide ---------- */
+        .title-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .title-word {
+            font-family: var(--fontHeading);
+            font-size: 22rem;
+            font-weight: 800;
+            line-height: 0.95;
+        }
+
+        .title-tagline {
+            font-family: var(--fontNumbers);
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            font-size: 5rem;
+            line-height: 1.1;
+            color: var(--tertiaryColor);
+            margin-top: 3rem;
+        }
+
+        .title-art {
+            position: relative;
+            width: 46rem;
+            height: 46rem;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .title-art .disc {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .title-art .disc.big {
+            inset: 0;
+            background: var(--secondaryColor);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20rem;
+            color: var(--lightColor);
+        }
+
+        .title-art .disc.mid {
+            width: 15rem;
+            height: 15rem;
+            left: -5rem;
+            bottom: -2rem;
+            background: var(--tertiaryColor);
+        }
+
+        .title-art .disc.small {
+            width: 7rem;
+            height: 7rem;
+            right: 0;
+            top: -6rem;
+            background: var(--tertiaryColor);
+        }
+
+        /* ---------- fixed UI ---------- */
+        .navigation {
+            position: fixed;
+            right: 3rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .nav-dots {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .nav-dot {
+            width: 1.5rem;
+            height: 1.5rem;
+            border: none;
+            border-radius: 50%;
+            background: rgba(91, 193, 218, 0.45);
+            box-shadow: 0 0 0 2px rgba(12, 71, 111, 0.35);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-dot:hover {
+            background: var(--tertiaryColor);
+            transform: scale(1.2);
+        }
+
+        .nav-dot.active {
+            background: var(--secondaryColor);
+            box-shadow: 0 0 0 2px var(--lightColor);
+            transform: scale(1.3);
+        }
+
+        .nav-dot::after {
+            content: attr(data-title);
+            position: absolute;
+            right: 2.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primaryDeep);
+            color: var(--lightColor);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 1.2rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .nav-dot:hover::after,
+        .nav-dot:focus-visible::after {
+            opacity: 1;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0.5rem;
+            background: rgba(91, 193, 218, 0.2);
+            z-index: 1000;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--tertiaryColor);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .slide-controls {
+            position: fixed;
+            bottom: 2.4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2rem;
+            z-index: 1000;
+        }
+
+        .control-btn {
+            background: rgba(12, 71, 111, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            width: 5rem;
+            height: 5rem;
+            border-radius: 50%;
+            color: var(--lightColor);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .control-btn:hover {
+            background: var(--secondaryColor);
+            transform: scale(1.1);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+            transform: none;
+        }
+
+        .counter {
+            position: fixed;
+            bottom: 2.4rem;
+            right: 3rem;
+            font-family: var(--fontNumbers);
+            font-size: 2.4rem;
+            letter-spacing: 0.05em;
+            color: var(--lightColor);
+            background: rgba(12, 71, 111, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 0.6rem 2rem;
+            border-radius: 2rem;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        /* ---------- smaller screens ---------- */
+        @media (max-width: 1500px), (max-height: 860px) {
+            html { font-size: 52%; }
+        }
+
+        @media (max-width: 1200px) {
+            .slide-content, .title-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .slide-title { font-size: 4.8rem; }
+            .title-word { font-size: 15rem; }
+            .title-art { width: 30rem; height: 30rem; }
+            .title-art .disc.big { font-size: 13rem; }
+            html { scroll-snap-type: none; }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 4rem 5rem 9rem 2rem; }
+            .slide-number { font-size: 8rem; margin-right: 1.6rem; }
+            .slide-title { font-size: 3.6rem; }
+            .slide-text { font-size: 1.9rem; }
+            .slide-logo { top: 2rem; right: 5rem; }
+            .tech-icon { font-size: 8rem; }
+            .stats-grid, .results, .card-grid { grid-template-columns: 1fr; }
+            .navigation { right: 1rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .slide-inner { transition: none; opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <nav class="navigation" aria-label="Slides">
+        <div class="nav-dots" id="navDots"></div>
+    </nav>
+
+    <div class="counter" id="counter">1/8</div>
+
+    <div class="slide-controls">
+        <button class="control-btn" id="prevBtn" aria-label="Previous slide"><i class="fas fa-chevron-up"></i></button>
+        <button class="control-btn" id="nextBtn" aria-label="Next slide"><i class="fas fa-chevron-down"></i></button>
+    </div>
+
+    <main class="slides-container">
+        <!-- Slide 1: Title -->
+        <section class="slide dark" id="slide1" data-title="Data">
+            <div class="slide-logo"><img src="https://i.ibb.co/1GFKDLFf/logo-jiametric.png" alt="Jiametric Technologies"></div>
+            <div class="slide-inner title-grid">
+                <div>
+                    <h1 class="title-word">Data</h1>
+                    <p class="title-tagline">New oil for the digital age</p>
+                </div>
+                <div class="title-art" aria-hidden="true">
+                    <div class="disc small"></div>
+                    <div class="disc big"><i class="fas fa-database"></i></div>
+                    <div class="disc mid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Company overview -->
+        <section class="slide light" id="slide2" data-title="Company overview">
+            <div class="slide-logo"><img src="https://i.ibb.co/1GFKDLFf/logo-jiametric.png" alt="Jiametric Technologies"></div>
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <div class="slide-number">01</div>
+                    <div>
+                        <div class="slide-eyebrow">About us</div>
+                        <h2 class="slide-title">Company overview</h2>
+                    </div>
+                </div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <p class="lead-name">Jiametric Technologies</p>
+                        <p>[Two or three lines on <span class="highlight">what the company does</span>, where it works and who it works for.]</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">[Service 1]</span>
+                            <span class="skill-tag">[Service 2]</span>
+                            <span class="skill-tag">[Service 3]</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="tech-icon center"><i class="fas fa-building"></i></div>
+                        <div class="stats-grid">
+                            <div class="card stat-item">
+                                <span class="stat-value">[Year]</span>
+                                <span class="stat-label">Founded</span>
+                            </div>
+                            <div class="card stat-item">
+                                <span class="stat-value">[No.]</span>
+                                <span class="stat-label">Team members</span>
+                            </div>
+                            <div class="card stat-item">
+                                <span class="stat-value">[No.]</span>
+                                <span class="stat-label">Projects delivered</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Vision and team -->
+        <section class="slide dark" id="slide3" data-title="Vision and team">
+            <div class="slide-logo"><img src="https://i.ibb.co/1GFKDLFf/logo-jiametric.png" alt="Jiametric Technologies"></div>
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <div class="slide-number">02</div>
+                    <div>
+                        <div class="slide-eyebrow">About us</div>
+                        <h2 class="slide-title">Vision and team</h2>
+                    </div>
+                </div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <p class="vision-label">OUR VISION</p>
+                        <p class="vision">[Vision statement in one sentence.]</p>
+                        <div class="tech-icon"><i class="fas fa-eye"></i></div>
+                    </div>
+                    <div class="card-grid">
+                        <div class="card">
+                            <div class="avatar"><i class="fas fa-user-tie"></i></div>
+                            <p class="card-title">[Name]</p>
+                            <p class="card-text">[Role]</p>
+                        </div>
+                        <div class="card">
+                            <div class="avatar"><i class="fas fa-user-tie"></i></div>
+                            <p class="card-title">[Name]</p>
+                            <p class="card-text">[Role]</p>
+                        </div>
+                        <div class="card">
+                            <div class="avatar"><i class="fas fa-user-tie"></i></div>
+                            <p class="card-title">[Name]</p>
+                            <p class="card-text">[Role]</p>
+                        </div>
+                        <div class="card">
+                            <div class="avatar"><i class="fas fa-user-tie"></i></div>
+                            <p class="card-title">[Name]</p>
+                            <p class="card-text">[Role]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Clients and projects -->
+        <section class="slide light" id="slide4" data-title="Clients and projects">
+            <div class="slide-logo"><img src="https://i.ibb.co/1GFKDLFf/logo-jiametric.png" alt="Jiametric Technologies"></div>
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <div class="slide-number">03</div>
+                    <div>
+                        <div class="slide-eyebrow">About us</div>
+                        <h2 class="slide-title">Clients and projects</h2>
+                    </div>
+                </div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <p>[One or two lines on <span class="highlight">who you work with</span> and what you deliver for them.]</p>
+                        <div class="tech-icon"><i class="fas fa-handshake"></i></div>
+                    </div>
+                    <div class="card-grid">
+                        <div class="card"><span class="card-number">01</span><p class="card-title">[Client name]</p><p class="card-text">[Project, year, result]</p></div>
+                        <div class="card"><span class="card-number">02</span><p class="card-title">[Client name]</p><p class="card-text">[Project, year, result]</p></div>
+                        <div class="card"><span class="card-number">03</span><p class="card-title">[Client name]</p><p class="card-text">[Project, year, result]</p></div>
+                        <div class="card"><span class="card-number">04</span><p class="card-title">[Client name]</p><p class="card-text">[Project, year, result]</p></div>
+                        <div class="card"><span class="card-number">05</span><p class="card-title">[Client name]</p><p class="card-text">[Project, year, result]</p></div>
+                        <div class="card"><span class="card-number">06</span><p class="card-title">[Client name]</p><p class="card-text">[Project, year, result]</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Gaps -->
+        <section class="slide dark" id="slide5" data-title="The gaps today">
+            <div class="slide-logo"><img src="https://i.ibb.co/1GFKDLFf/logo-jiametric.png" alt="Jiametric Technologies"></div>
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <div class="slide-number">04</div>
+                    <div>
+                        <div class="slide-eyebrow">Current situation</div>
+                        <h2 class="slide-title">The gaps today</h2>
+                    </div>
+                </div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <p>Schemes reach people today through <span class="highlight">four gaps</span>. Help is planned without knowing who needs it, or where.</p>
+                        <div class="tech-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                    </div>
+                    <div class="card-list">
+                        <div class="card row-card">
+                            <i class="fas fa-clone"></i>
+                            <div><p class="card-title">Generic schemes</p><p class="card-text">The same scheme for everyone, whatever they need</p></div>
+                        </div>
+                        <div class="card row-card">
+                            <i class="fas fa-earth-asia"></i>
+                            <div><p class="card-title">Macro schemes</p><p class="card-text">Planned at the top level, not at booth or street level</p></div>
+                        </div>
+                        <div class="card row-card">
+                            <i class="fas fa-crosshairs"></i>
+                            <div><p class="card-title">No targeted projects</p><p class="card-text">Projects are not matched to a place or a group</p></div>
+                        </div>
+                        <div class="card row-card">
+                            <i class="fas fa-users-slash"></i>
+                            <div><p class="card-title">No demographic analysis</p><p class="card-text">No clear picture of who lives where</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Segmentation -->
+        <section class="slide light" id="slide6" data-title="Segmentation">
+            <div class="slide-logo"><img src="https://i.ibb.co/1GFKDLFf/logo-jiametric.png" alt="Jiametric Technologies"></div>
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <div class="slide-number">05</div>
+                    <div>
+                        <div class="slide-eyebrow">Solution 1</div>
+                        <h2 class="slide-title">Segmentation</h2>
+                    </div>
+                </div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <p>Divide every area into small groups, by <span class="highlight">who the people are</span> and by <span class="highlight">what each place has</span>.</p>
+                        <div class="tech-icon"><i class="fas fa-chart-pie"></i></div>
+                    </div>
+                    <div class="card-list">
+                        <div class="card segment">
+                            <div class="segment-head">
+                                <i class="fas fa-users"></i>
+                                <div><p class="card-title serif">Demographic</p><p class="card-text">Who the people are</p></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="skill-tag"><i class="fas fa-cake-candles"></i>Age</span>
+                                <span class="skill-tag"><i class="fas fa-venus-mars"></i>Male / Female</span>
+                                <span class="skill-tag"><i class="fas fa-check-to-slot"></i>Booth</span>
+                                <span class="skill-tag"><i class="fas fa-road"></i>Street</span>
+                            </div>
+                        </div>
+                        <div class="card segment">
+                            <div class="segment-head">
+                                <i class="fas fa-city"></i>
+                                <div><p class="card-title serif">Infrastructure</p><p class="card-text">What each place has</p></div>
+                            </div>
+                            <div class="skill-tags">
+                                <span class="skill-tag"><i class="fas fa-school"></i>School</span>
+                                <span class="skill-tag"><i class="fas fa-graduation-cap"></i>College</span>
+                                <span class="skill-tag"><i class="fas fa-hospital"></i>Hospital</span>
+                                <span class="skill-tag"><i class="fas fa-gopuram"></i>Temple</span>
+                                <span class="skill-tag"><i class="fas fa-landmark"></i>Govt office</span>
+                                <span class="skill-tag"><i class="fas fa-water"></i>Lake</span>
+                                <span class="skill-tag"><i class="fas fa-futbol"></i>Playground</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Targeting -->
+        <section class="slide dark" id="slide7" data-title="Targeting">
+            <div class="slide-logo"><img src="https://i.ibb.co/1GFKDLFf/logo-jiametric.png" alt="Jiametric Technologies"></div>
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <div class="slide-number">06</div>
+                    <div>
+                        <div class="slide-eyebrow">Solution 2</div>
+                        <h2 class="slide-title">Targeting</h2>
+                    </div>
+                </div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <p>With every segment known, aim <span class="highlight">the right help at the right people</span>.</p>
+                        <div class="tech-icon"><i class="fas fa-bullseye"></i></div>
+                    </div>
+                    <div class="card-list">
+                        <div class="card row-card">
+                            <i class="fas fa-clipboard-list"></i>
+                            <div><p class="card-title serif">Schemes</p><p class="card-text">Pick the scheme that fits each segment</p></div>
+                        </div>
+                        <div class="card row-card">
+                            <i class="fas fa-coins"></i>
+                            <div><p class="card-title serif">Budget</p><p class="card-text">Size the money to the need of each booth and street</p></div>
+                        </div>
+                        <div class="card row-card">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <div><p class="card-title serif">Benefits</p><p class="card-text">Deliver benefits to the people meant to get them</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Net result -->
+        <section class="slide light" id="slide8" data-title="Net result">
+            <div class="slide-logo"><img src="https://i.ibb.co/1GFKDLFf/logo-jiametric.png" alt="Jiametric Technologies"></div>
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <div class="slide-number">07</div>
+                    <div>
+                        <div class="slide-eyebrow">Outcome</div>
+                        <h2 class="slide-title">Net result</h2>
+                    </div>
+                </div>
+                <div class="results">
+                    <div class="card result">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span class="card-number">01</span>
+                        <p class="result-title">First mover advantage</p>
+                    </div>
+                    <div class="card result">
+                        <i class="fas fa-brain"></i>
+                        <span class="card-number">02</span>
+                        <p class="result-title">Total recall</p>
+                    </div>
+                    <div class="card result emphasis">
+                        <i class="fas fa-heart"></i>
+                        <span class="card-number">03</span>
+                        <p class="result-title">In your hearts for ever</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const slides = Array.from(document.querySelectorAll('.slide'));
+            const navDots = document.getElementById('navDots');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const counter = document.getElementById('counter');
+            const progress = document.getElementById('progress');
+            const total = slides.length;
+            let current = 0;
+
+            // Navigation dots, one per slide, named from data-title
+            slides.forEach((slide, index) => {
+                const dot = document.createElement('button');
+                dot.className = 'nav-dot';
+                dot.dataset.title = slide.dataset.title;
+                dot.setAttribute('aria-label', 'Go to slide ' + (index + 1) + ': ' + slide.dataset.title);
+                dot.addEventListener('click', () => goToSlide(index));
+                navDots.appendChild(dot);
+            });
+            const dots = Array.from(navDots.children);
+
+            function goToSlide(n) {
+                n = Math.max(0, Math.min(total - 1, n));
+                slides[n].scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function setCurrent(n) {
+                current = n;
+                dots.forEach((dot, index) => dot.classList.toggle('active', index === n));
+                counter.textContent = (n + 1) + '/' + total;
+                progress.style.width = ((n + 1) / total) * 100 + '%';
+                prevBtn.disabled = n === 0;
+                nextBtn.disabled = n === total - 1;
+            }
+
+            prevBtn.addEventListener('click', () => goToSlide(current - 1));
+            nextBtn.addEventListener('click', () => goToSlide(current + 1));
+
+            document.addEventListener('keydown', (e) => {
+                if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+                    e.preventDefault();
+                    goToSlide(current - 1);
+                } else if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) {
+                    e.preventDefault();
+                    goToSlide(current + 1);
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    goToSlide(0);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    goToSlide(total - 1);
+                }
+            });
+
+            // The slide under the middle of the screen is the current one
+            function updateCurrent() {
+                const middle = window.innerHeight / 2;
+                let index = current;
+                slides.forEach((slide, i) => {
+                    const rect = slide.getBoundingClientRect();
+                    if (rect.top <= middle && rect.bottom > middle) index = i;
+                });
+                slides[index].classList.add('seen');
+                if (index !== current) setCurrent(index);
+            }
+            window.addEventListener('scroll', updateCurrent, { passive: true });
+            window.addEventListener('resize', updateCurrent);
+
+            // Each slide fades in the first time it comes on screen
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) entry.target.classList.add('seen');
+                });
+            }, { threshold: 0.15 });
+            slides.forEach((slide) => observer.observe(slide));
+
+            setCurrent(0);
+            updateCurrent();
+        });
+    </script>
+</body>
+</html>
