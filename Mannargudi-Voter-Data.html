@@ -656,6 +656,18 @@
             .viewer img { max-width: none; max-height: none; }
         }
 
+        /* Landscape: keep the logo, dots, counter and progress bar inside the 1250px (125rem) area */
+        @media (orientation: landscape) {
+            .slide-logo { right: max(9rem, calc(50% - 62.5rem)); }
+            .navigation { right: max(3rem, calc(50% - 62.5rem)); }
+            .counter { right: max(3rem, calc(50% - 62.5rem)); }
+            .progress-bar { left: max(0rem, calc(50% - 62.5rem)); width: min(100%, 125rem); }
+            /* equal side padding so the content is centred with the controls */
+            .slide:not(.full-shot) { padding-inline: 6rem; }
+            /* room for the dots beside the content */
+            .slide:not(.full-shot) .slide-inner { padding: 0 4rem; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .slide-inner { transition: none; opacity: 1; transform: none; }
