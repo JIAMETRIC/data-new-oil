@@ -68,7 +68,7 @@
 
         .slide-inner {
             width: 100%;
-            max-width: 125rem; /* 1250px on a 1920x1080 screen */
+            max-width: 1250px;
             margin: 0 auto;
             opacity: 0;
             transform: translateY(40px);
@@ -656,16 +656,26 @@
             .viewer img { max-width: none; max-height: none; }
         }
 
-        /* Landscape: keep the logo, dots, counter and progress bar inside the 1250px (125rem) area */
+        /* Landscape: keep the logo, dots, counter and progress bar inside the 1250px area */
         @media (orientation: landscape) {
-            .slide-logo { right: max(9rem, calc(50% - 62.5rem)); }
-            .navigation { right: max(3rem, calc(50% - 62.5rem)); }
-            .counter { right: max(3rem, calc(50% - 62.5rem)); }
-            .progress-bar { left: max(0rem, calc(50% - 62.5rem)); width: min(100%, 125rem); }
+            /* larger base size, so text and cards use more of the window */
+            html { font-size: min(1.05vh, 0.73vw); }
+            /* two-line titles: leave more height for them */
+            #slide9 .shot img, #slide10 .shot img { max-height: calc(100vh - 43rem); }
+            .slide-logo { right: max(9rem, calc(50% - 625px)); }
+            .navigation { right: max(3rem, calc(50% - 625px)); }
+            .counter { right: max(3rem, calc(50% - 625px)); }
+            .progress-bar { left: max(0rem, calc(50% - 625px)); width: min(100%, 1250px); }
             /* equal side padding so the content is centred with the controls */
             .slide:not(.full-shot) { padding-inline: 6rem; }
             /* room for the dots beside the content */
             .slide:not(.full-shot) .slide-inner { padding: 0 4rem; }
+        }
+
+        /* Squarer windows have height to spare: enlarge the slides without screenshots further */
+        @media (orientation: landscape) and (max-aspect-ratio: 3/2) {
+            #slide1 .slide-inner, #slide11 .slide-inner, #slide12 .slide-inner,
+            #slide13 .slide-inner, #slide14 .slide-inner { zoom: 1.2; max-width: calc(1250px / 1.2); }
         }
 
         @media (prefers-reduced-motion: reduce) {
